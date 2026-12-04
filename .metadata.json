@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "entries": {
+    "domain-modeling": {
+      "source": "https://github.com/mattpocock/skills/skills/engineering/domain-modeling",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T10:42:14.8594906+09:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/domain-modeling",
+      "version": "58af1d7",
+      "tree_hash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "file_hashes": {
+        "ADR-FORMAT.md": "sha256:471b39e9462b9c8c7e1db226d74f32454f996005a7b0649783001e927b3e5b7f",
+        "GLOSSARY-FORMAT.md": "sha256:16a4885a8e214b1b9aae1ff8dbb28acf2611a25834203586edc5b02e64143b26",
+        "SKILL.md": "sha256:b62d997256cc073e123d4303da8e9db00db0e28de9739660ca3e55ab76e09cdb",
+        "agents/openai.yaml": "sha256:ce496c77c77a090877bff10f198c9770fb52e23088351350ea0826380f948ff8"
+      }
+    },
+    "grill-me": {
+      "source": "https://github.com/mattpocock/skills/skills/productivity/grill-me",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T10:42:15.1735569+09:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/grill-me",
+      "version": "58af1d7",
+      "tree_hash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "file_hashes": {
+        "SKILL.md": "sha256:19e660207b447acf6ee0d600471c02e549c7aca8fb3ab38fdc2c7056aa442fc8",
+        "agents/openai.yaml": "sha256:c03a1eee1161bb70ca360b3d17705638b93bc8eec41319732725dc05a53196a5"
+      }
+    },
+    "grill-with-docs": {
+      "source": "https://github.com/mattpocock/skills/skills/engineering/grill-with-docs",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T10:42:15.0256599+09:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/engineering/grill-with-docs",
+      "version": "58af1d7",
+      "tree_hash": "eedaf2562c83155115e9c649fa3ecaac2e10e81d",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "file_hashes": {
+        "SKILL.md": "sha256:abc0fa7948db18b5fb0e1cc1c522ac5ff47d874e2da1e5df60619d79be11f38b",
+        "agents/openai.yaml": "sha256:81e6af95559517a292767439da8f46a468b4d88a6773a3316d511a428eb16ff3"
+      }
+    },
+    "grilling": {
+      "source": "https://github.com/mattpocock/skills/skills/productivity/grilling",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T10:42:15.3191814+09:00",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/productivity/grilling",
+      "version": "58af1d7",
+      "tree_hash": "f551b6e0d219fdda0b6abf277f8f915b3127d1e9",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "file_hashes": {
+        "SKILL.md": "sha256:ec91c3f684a0a6323eaf30faa26d3aac5b95f28811eca6d4f108138934063c5c",
+        "agents/openai.yaml": "sha256:ad75163922ff8263acdd25ebc37420e8fcf1fccb93483fd5742e9bd26f5c45f6"
+      }
+    },
+    "skillshare": {
+      "source": "github.com/runkids/skillshare/skills/skillshare",
+      "type": "github-subdir",
+      "installed_at": "2026-12-04T10:39:33.6897741+09:00",
+      "repo_url": "https://github.com/runkids/skillshare.git",
+      "subdir": "skills/skillshare",
+      "version": "cc7896c",
+      "tree_hash": "26e3e947c38289e47839b0212db91a5667fae565",
+      "commit": "cc7896c0b2f04eb1d1a2f9a2ee41f40616039a0e",
+      "file_hashes": {
+        "SKILL.md": "sha256:e4818d3d9ba5134a8bc387232d30025ecdfc83de3c8bb424f6f346624d26f329",
+        "references/TROUBLESHOOTING.md": "sha256:7e877c80232eb8402ed4172f3d6c2cd2d0a3e9ec86a6095ed02fd8e84de2159d",
+        "references/audit-review.md": "sha256:3df0bfe47f28cd3317e4f7115745136baed75f577d231e76cea8019792799280",
+        "references/audit.md": "sha256:8d2990b5a545a743cd88f4ac5c242a0cf443419053085a89382deee7b018b8e7",
+        "references/backup.md": "sha256:05720550514d0633b7033c5fee27b5203901a2afdd584a5237410740f09cb2bf",
+        "references/extras.md": "sha256:b13b5818c792713e846c8a0f5f5e8161e78d14a0ed1a0c3625633860708bd1f7",
+        "references/hooks.md": "sha256:44a1fbd06e3c252fd80825117d7601cc847acd8c18d2008cb4c41db99c65c023",
+        "references/init.md": "sha256:5f3b49d247f71d378566bb22d0bed02aa3034baa7d1b4ce9e58d9b7b20414590",
+        "references/install.md": "sha256:96ce079ee5627e65be5da750ed2c2d4a3f513aa3b6e111905b3d46c95f8b4031",
+        "references/log.md": "sha256:00b27400550c1e3d905044ff3078cb6159897a87839a94875b361e1ae7820f56",
+        "references/mcp.md": "sha256:a673da2cca4e3171b2196fa7f7a530e0f86b291c6c2988c43ee274b11dda3ee6",
+        "references/memory-review.md": "sha256:c323689d719356a80ea5d67cc6c67f3fc9fe9d262cd23f39c467d6dafb0c3452",
+        "references/native-agents.md": "sha256:ab548000541c6cf9217b5662acb644410c0af18881253d0b8a1f7070b61b867d",
+        "references/plugins.md": "sha256:84d4023457a366b0f95aa8c211b508b13ba496f07e39748d72599c9e7c556d6e",
+        "references/status.md": "sha256:9b2081e6e5deb31fbe24c231027a3a4d3bed3a94127f40b42147eb4797419bff",
+        "references/sync.md": "sha256:37f1934d7164d8401c1be43ad5928276fb9a5376c8f165272cce7fa30757f1f0",
+        "references/targets.md": "sha256:8c00e51984adc2961c3765fe308051cfc7828731b7b63154b9829234ada86fb5",
+        "references/trash.md": "sha256:be44296a71b5785dd7468dfb123f23d649a70863577bb6b2a776c77d1192e0a3",
+        "scripts/run.sh": "sha256:ce5532a4ab4fc64f3fcc24a6af1775508020bcd0c5c1c3c20e023b65f5ce3131"
+      }
+    }
+  },
+  "source_baselines": [
+    {
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "skills": [
+        "skills/engineering/ask-matt",
+        "skills/engineering/code-review",
+        "skills/engineering/codebase-design",
+        "skills/engineering/diagnosing-bugs",
+        "skills/engineering/domain-modeling",
+        "skills/engineering/grill-with-docs",
+        "skills/engineering/implement",
+        "skills/engineering/implement-spec",
+        "skills/engineering/improve-codebase-architecture",
+        "skills/engineering/pr",
+        "skills/engineering/prototype",
+        "skills/engineering/research",
+        "skills/engineering/retro",
+        "skills/engineering/setup-matt-pocock-skills",
+        "skills/engineering/tdd",
+        "skills/engineering/to-spec",
+        "skills/engineering/to-tickets",
+        "skills/engineering/triage",
+        "skills/engineering/wayfinder",
+        "skills/engineering/wizard",
+        "skills/in-progress/chief-of-staff",
+        "skills/in-progress/claude-handoff",
+        "skills/in-progress/loop-me",
+        "skills/in-progress/perfect-docs",
+        "skills/in-progress/setup-ts-deep-modules",
+        "skills/in-progress/software-factory",
+        "skills/in-progress/writing-beats",
+        "skills/in-progress/writing-fragments",
+        "skills/in-progress/writing-shape",
+        "skills/misc/git-guardrails-claude-code",
+        "skills/misc/migrate-to-shoehorn",
+        "skills/misc/scaffold-exercises",
+        "skills/misc/setup-pre-commit",
+        "skills/productivity/grill-me",
+        "skills/productivity/grilling",
+        "skills/productivity/handoff",
+        "skills/productivity/teach",
+        "skills/productivity/to-questionnaire",
+        "skills/productivity/wait-what",
+        "skills/productivity/writing-for-agents"
+      ]
+    }
+  ]
+}
