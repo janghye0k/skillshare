@@ -228,6 +228,8 @@ skillshare update --all -p          # All project remote/tracked skills
 skillshare update _repo --force -p  # Discard local changes
 ```
 
+**Unpacked plugin skills** (`bundles:`) update with their plugin: `skillshare plugin update <name>`. `update` and `check` skip them in `--all`/`--group` and refuse them by name, pointing at `plugin update` or `plugin check`. In the dashboard they are managed from the Plugins page, and their SKILL.md is not editable.
+
 ### Flags
 
 | Flag | Description |
@@ -247,7 +249,7 @@ skillshare update _repo --force -p  # Discard local changes
 With `follow_source_links: true`, `update --all` skips followed Git checkouts,
 even with `--force`; update them by name instead.
 
-**Safety:** Tracked repos with uncommitted changes are skipped, and repos whose git status cannot be read fail. A remote skill whose files changed since install is skipped too; `check` reports it as `modified`. Use `--force` to override all three, or `--merge` to keep a modified skill's edits and merge upstream's changes into them. After a clean merge the skill stays `modified`, so later updates need `--merge` again.
+**Safety:** Tracked repos with uncommitted changes are skipped, and repos whose git status cannot be read fail. A remote skill whose files changed since install is skipped too; `check` reports it as `modified`. Use `--force` to override all three, or `--merge` to keep a modified skill's edits and merge upstream's changes into them. After a clean merge the skill stays `modified`, so later updates need `--merge` again. A tracked repo checked out on another branch than the one it records is skipped with an error (`checked out feature, tracking main`), and `--force` does not change that; `git switch` back first.
 
 Only one skillshare process updates a Git checkout at a time; another waits up to a minute, then fails with `another skillshare process is still updating <path>`.
 
@@ -293,6 +295,8 @@ skillshare uninstall --group frontend --dry-run
 skillshare uninstall my-skill --json
 # Unresolved inputs and reasons also appear in "failed", including dry runs.
 ```
+
+**Plugin bundle skills:** a skill that an unpacked plugin bundle under `bundles:` owns is refused, `--force` included (code `bundle_skill` in `--json`); groups and batches skip it. Deselect it from the bundle instead: `skillshare plugin unpack <source> --name <bundle> --skills <the skills to keep>`, or **Choose skills and MCP servers…** on the dashboard's Plugins page.
 
 **Tracked repo names:** `uninstall org/team` accepts the shorthand for `org/_team` installed with `--into org`. An existing skill or folder at the typed path wins; use `org/_team` to explicitly remove the repo. Ambiguous short names require the full path.
 
@@ -342,7 +346,7 @@ Agents are not supported (no `--kind`). Refusals use stable codes in `failed[].c
 `skill_not_found`, `ambiguous_name`, `dest_exists` (never overwritten), `inside_tracked_repo`,
 `dest_inside_tracked_repo`, `linked_folder`, `dest_is_skill`, `invalid_dest`,
 `dest_inside_source_folder`, `duplicate_dest`, `overlapping_sources`, `same_folder` (no-op),
-`name_collision`, `ambiguous_record`. A folder holding a tracked repo is refused as a whole before anything is renamed.
+`name_collision`, `ambiguous_record`, `bundle_skill`. A folder holding a tracked repo is refused as a whole before anything is renamed.
 The exit code is non-zero when `failed` is not empty.
 
 **After move:** `skillshare sync`. Move does not sync, so old target links dangle until then.
