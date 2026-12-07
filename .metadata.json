@@ -59,6 +59,20 @@
         "agents/openai.yaml": "sha256:ad75163922ff8263acdd25ebc37420e8fcf1fccb93483fd5742e9bd26f5c45f6"
       }
     },
+    "karpathy-guidelines": {
+      "source": "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md",
+      "type": "github-subdir",
+      "branch": "main",
+      "installed_at": "2026-12-07T10:09:37.1164803+09:00",
+      "repo_url": "https://github.com/multica-ai/andrej-karpathy-skills.git",
+      "subdir": "skills/karpathy-guidelines",
+      "version": "2c60614",
+      "tree_hash": "e119339197d600aa39a24fd7a95c946800c9c949",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "file_hashes": {
+        "SKILL.md": "sha256:e2553e9b66299fbca399804d6c44dfa44b2384b979ca5bf8b933b4916bb3141b"
+      }
+    },
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
@@ -88,6 +102,25 @@
         "references/targets.md": "sha256:8c00e51984adc2961c3765fe308051cfc7828731b7b63154b9829234ada86fb5",
         "references/trash.md": "sha256:be44296a71b5785dd7468dfb123f23d649a70863577bb6b2a776c77d1192e0a3",
         "scripts/run.sh": "sha256:ce5532a4ab4fc64f3fcc24a6af1775508020bcd0c5c1c3c20e023b65f5ce3131"
+      }
+    },
+    "webapp-testing": {
+      "source": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "type": "github-subdir",
+      "branch": "main",
+      "installed_at": "2026-12-07T10:12:32.3652842+09:00",
+      "repo_url": "https://github.com/anthropics/skills.git",
+      "subdir": "skills/webapp-testing",
+      "version": "c82f95b",
+      "tree_hash": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "file_hashes": {
+        "LICENSE.txt": "sha256:52b223c318576d65c32f70cb745f31352730e9f4c2c2c2570a66ce700f4f5a64",
+        "SKILL.md": "sha256:8bc27790f6e6dfc2bfa6692326d4518baacf6a31dcc646d963c729adad2f7e34",
+        "examples/console_logging.py": "sha256:f06fbca7cdfa44ecf5bae40813b30fc758ec3280af1aab5586aa2dd384db7ad6",
+        "examples/element_discovery.py": "sha256:7e99c7caf1593a75a8b2e36847128c41962fefc604f7947426581c2b9fc2361b",
+        "examples/static_html_automation.py": "sha256:6633d0b7c3b3bef31e6baa9cef6fac57490767ee481702fe11c281d8d013b769",
+        "scripts/with_server.py": "sha256:529b5f10f6ecf2e6234747be6d6601be7ef9011ee29a3eee0879e7823f608238"
       }
     }
   },
@@ -135,6 +168,39 @@
         "skills/productivity/to-questionnaire",
         "skills/productivity/wait-what",
         "skills/productivity/writing-for-agents"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/multica-ai/andrej-karpathy-skills.git",
+      "branch": "main",
+      "skills": [
+        "skills/karpathy-guidelines"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/anthropics/skills.git",
+      "branch": "main",
+      "skills": [
+        "skills/academy-guide",
+        "skills/algorithmic-art",
+        "skills/brand-guidelines",
+        "skills/canvas-design",
+        "skills/claude-api",
+        "skills/discernment-nudge",
+        "skills/doc-coauthoring",
+        "skills/docx",
+        "skills/frontend-design",
+        "skills/internal-comms",
+        "skills/mcp-builder",
+        "skills/pdf",
+        "skills/pptx",
+        "skills/skill-creator",
+        "skills/slack-gif-creator",
+        "skills/theme-factory",
+        "skills/web-artifacts-builder",
+        "skills/webapp-testing",
+        "skills/xlsx",
+        "template"
       ]
     }
   ]
