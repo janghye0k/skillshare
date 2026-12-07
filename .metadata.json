@@ -1,6 +1,11 @@
 {
   "version": 1,
   "entries": {
+    "_vercel-labs-skills": {
+      "source": "https://github.com/vercel-labs/skills.git",
+      "tracked": true,
+      "branch": "main"
+    },
     "domain-modeling": {
       "source": "https://github.com/mattpocock/skills/skills/engineering/domain-modeling",
       "type": "github-subdir",
