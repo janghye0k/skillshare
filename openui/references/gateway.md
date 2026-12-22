@@ -17,7 +17,7 @@ export const gateway = new OpenAI({
 
 - **Endpoint:** `POST https://api.thesys.dev/v1/chat/completions`. The request and response follow the OpenAI Chat Completions API.
 - **Deprecated base URL:** `https://api.thesys.dev/v1/embed` is deprecated. If the app uses it, change the base URL to `https://api.thesys.dev/v1`; nothing else changes. The same client then reaches Responses and Conversations too.
-- **Model ids** are `{provider}/{model}`, for example `openai/gpt-5` or `anthropic/claude-sonnet-5`. Free models end in `-free`. The full list is at https://www.openui.com/cloud/gateway/models.
+- **Model ids** are `{provider}/{model}`, for example `openai/gpt-6.2-sol` or `anthropic/claude-sonnet-5`. Free models end in `-free`. The full list is at https://www.openui.com/cloud/gateway/models.
 - **Allowlist:** if the browser chooses the model, check the id against a server-side list before calling Gateway.
 - **The key:** `THESYS_API_KEY` stays on the server. The user creates it (see [SKILL.md](../SKILL.md#never-handle-api-keys)).
 - **Fallbacks** depend on which models are compatible and how the account is configured. If the user needs one exact model or data residency, check the fallback behavior before relying on it.
@@ -25,17 +25,17 @@ export const gateway = new OpenAI({
 
 ## Use the user's provider account (BYOK)
 
-To use an OpenAI, Anthropic, or Google subscription through Gateway, an organization admin adds the provider key on the [BYOK page of the Thesys Console](https://console.thesys.dev/byok). Tell the user where to add it; never ask for the key.
+To use an OpenAI, Anthropic, or Google subscription through Gateway, an organization admin adds the provider key at https://console.thesys.dev/byok/add?provider=openai&from=agent (or `anthropic`, `google`). Give the user that link; never ask for the key. An organization has one key per provider, so replacing one means deleting the old key on the [BYOK page](https://console.thesys.dev/byok) first.
 
 - BYOK is on every plan, including the free tier.
 - A provider key applies only to its provider: an OpenAI key covers `openai/*` models. Other providers use Gateway credits, and fail when the organization has none.
-- A provider key pays for model inference only. Inbuilt tools such as web and image search, and Autofix, use Gateway credits (web and image search after their free monthly searches; see [search.md](search.md)).
+- A provider key pays for model inference only. Inbuilt tools such as web and image search, and Autofix API calls, use Gateway credits (web and image search after their free monthly searches; see [search.md](search.md)).
 - The app keeps authenticating with `THESYS_API_KEY`. No code changes.
 - Only organization admins can add keys. Explain which credential the console asks for without prescribing fields (for example Google's), let the user enter it, and continue after they confirm.
 
 ## Generate OpenUI Lang
 
-Send the system prompt built from the library spec as the first message:
+Send the system prompt built from the library spec as the first message. It is the same prompt the app would send to any model provider; only the client changes:
 
 ```ts
 import { generateSystemPrompt, type LibrarySpec } from "@openuidev/lang-core";
@@ -43,11 +43,11 @@ import library from "@/lib/openui.spec.json";
 import { promptOptions } from "@/lib/prompt-options";
 
 const completion = await gateway.chat.completions.create({
-  model: "openai/gpt-5",
+  model: "openai/gpt-6.2-sol",
   messages: [
     {
       role: "system",
-      content: generateSystemPrompt({ cloud: true, library: library as LibrarySpec, promptOptions }),
+      content: generateSystemPrompt({ library: library as LibrarySpec, promptOptions }),
     },
     ...messages,
   ],
@@ -55,10 +55,10 @@ const completion = await gateway.chat.completions.create({
 });
 ```
 
-- `cloud: true` produces a config block carrying the library. Gateway reads it and validates and corrects the output against that library while it streams. The spec must come from the same library the browser renders; see [component-library.md](component-library.md).
-- **Pass `promptOptions`.** The spec file does not carry the library's prompt options. In cloud mode, only `examples`, `preamble`, and `additionalRules` are sent; see [component-library.md](component-library.md#4-prompt-options).
-- `instructions` adds the app's own trusted instructions after the config block. Never put user-written text in `instructions`, `preamble`, rules, or examples.
-- **One OpenUI prompt per request.** When migrating an app that already sends a full OpenUI prompt (`library.prompt()`, or `generateSystemPrompt` without `cloud`), replace it; do not send both. Do not copy earlier system messages from history into later turns.
+- Gateway reads the library from the prompt and validates and corrects the output against that library while it streams. The spec must come from the same library the browser renders; see [component-library.md](component-library.md).
+- **Prompt options.** `generateSystemPrompt({ library: spec })` uses the options the spec carries; pass `promptOptions` to override them; see [component-library.md](component-library.md#4-prompt-options).
+- Put the app's own trusted instructions in `preamble` or `additionalRules`, or append them after the prompt. Never put user-written text in the prompt, `preamble`, rules, or examples.
+- **One OpenUI prompt per request.** When migrating an app that already sends a full OpenUI prompt (`library.prompt()` or `generateSystemPrompt`), keep it and change only the client; do not send a second one. Do not copy earlier system messages from history into later turns.
 - Requests without the OpenUI system prompt are plain model calls: Gateway routes them but does not correct them.
 
 What correction does not do:
@@ -137,7 +137,7 @@ Where the history lives is a separate choice:
 Three parts:
 
 1. **Browser:** `useOpenuiCloudStorage({ token: "/api/frontend-token" })` creates, lists, renames, and deletes threads, and reads their messages. The thread id it creates is the Gateway conversation id; the chat route receives it as `threadId`. See [agent-interface.md](agent-interface.md#choose-conversation-storage).
-2. **Frontend-token route:** the browser never holds `THESYS_API_KEY`. A server route mints a short-lived token scoped to one user:
+2. **Frontend-token route:** the browser never holds `THESYS_API_KEY`. That key reaches every thread in the organization, so a server route mints a short-lived token scoped to one user instead. [SKILL.md](../SKILL.md#use-the-right-credential-in-the-right-place) compares the two. If the app also uses OpenUI Dashboards, use this same route for them, and add `groupIds` if they're shared with groups:
 
    ```ts
    // lib/openui.ts: needs @openuidev/server 0.6.0 or later

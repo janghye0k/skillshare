@@ -428,17 +428,17 @@ Always pass examples and `additionalRules`:
 - **Domain hints** (airport codes, units, ID formats) go in a component summary or in `additionalRules`.
 - Read the generated prompt once: every component it names must exist in your library.
 
-A backend route that streams the reply to the app as SSE `data: {"delta": ...}` frames, through Gateway. Send the full prompt as built above, not `generateSystemPrompt({ cloud: true, ... })`, which drops the tools and `toolExamples`:
+A backend route that streams the reply to the app as SSE `data: {"delta": ...}` frames, through Gateway. Send the prompt as built above. Gateway takes the same prompt as a direct provider call:
 
 ```ts
 import OpenAI from "openai";
 
-const gateway = new OpenAI({ apiKey: process.env.THESYS_API_KEY, baseURL: "https://api.thesys.dev/v1/embed" });
+const gateway = new OpenAI({ apiKey: process.env.THESYS_API_KEY, baseURL: "https://api.thesys.dev/v1" });
 
 export async function POST(req: Request) {
   const { messages } = await req.json();   // prior turns: assistant turns as their OpenUI Lang, presses as user turns
   const stream = await gateway.chat.completions.create({
-    model: "openai/gpt-5",
+    model: "openai/gpt-6.2-sol",
     stream: true,
     messages: [{ role: "system", content: systemPrompt }, ...messages],
   });

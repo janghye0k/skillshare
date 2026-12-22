@@ -152,7 +152,7 @@ Prompt options shape what the model is taught. Keep them in a file with no compo
 | `editMode` | Teaches answering with only the changed statements |
 | `inlineMode` | Teaches prose with fenced OpenUI Lang |
 
-- **With Gateway (`cloud: true`),** only `examples`, `preamble`, and `additionalRules` are sent. Pass them as `promptOptions`, because the spec file does not carry them.
+- **Export them from the library entry** so `openui generate --spec` writes them into the spec, and `generateSystemPrompt({ library: spec })` uses them. Options passed as `promptOptions` override the spec's key by key.
 - **Enable only what the app can run:**
   - `Query` / `Mutation` need a `toolProvider` on the renderer.
   - Every tool descriptor must match a real tool the app executes and authorizes. Never advertise a tool only in the prompt.
@@ -161,7 +161,7 @@ Prompt options shape what the model is taught. Keep them in a file with no compo
 
 ### Live data with `Query` and `Mutation`
 
-Teaching `Query`, `Mutation`, `$variables`, and `@Run` uses the `tools`, `toolCalls`, and `bindings` options, which only the **full prompt** (`generateSystemPrompt` without `cloud`) sends. `cloud: true` does not send them. Use `generateSystemPrompt({ library, promptOptions })` without `cloud` for apps that need live data in generated UI.
+Teaching `Query`, `Mutation`, `$variables`, and `@Run` uses the `tools`, `toolCalls`, and `bindings` options. `generateSystemPrompt({ library, promptOptions })` sends them, with or without Gateway.
 
 1. **Describe each tool in the prompt options:**
 
@@ -226,7 +226,7 @@ npx @openuidev/cli@latest generate src/lib/openui.tsx --spec --out src/lib/openu
 - **Without `--spec`,** `--out prompt.txt` writes the full system prompt and puts the spec next to it as `prompt.spec.json`.
 - **`--json-schema`** writes only the JSON Schema, for other tooling.
 
-Regenerate the spec whenever the library changes, for example from a `prebuild` script. The scaffold keeps it at `src/generated/spec.json`. Follow the project's convention for generated files: some commit them, the examples ignore them in git. Do not commit generated output the project ignores.
+Regenerate the spec whenever the library changes, for example from a `prebuild` script. Never edit a generated spec by hand; if the CLI cannot run, give the user the command. The scaffold keeps it at `src/generated/spec.json`. Follow the project's convention for generated files: some commit them, the examples ignore them in git. Do not commit generated output the project ignores.
 
 After a schema change, read the generated prompt (`npx @openuidev/cli@latest generate <file> --out prompt.txt`). A library that typechecks can still produce an ambiguous or oversized prompt.
 
@@ -240,7 +240,7 @@ import library from "@/lib/openui.spec.json";
 
 import { promptOptions } from "@/lib/prompt-options";
 
-const systemPrompt = generateSystemPrompt({ cloud: true, library: library as LibrarySpec, promptOptions });
+const systemPrompt = generateSystemPrompt({ library: library as LibrarySpec, promptOptions });
 ```
 
 Browser, with the same library:
